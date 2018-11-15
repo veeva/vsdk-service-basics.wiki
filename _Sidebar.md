@@ -3,5 +3,5 @@
     * [Setup](../wiki/Home/#setup)
     * [How to Run](../wiki/Home/#how-to-run)
 * Actions
-    * [QueryService](../wiki/QueryService)
-    * [RecordService](../wiki/RecordService)
+    * [QueryService Tutorial](../wiki/QueryService)
+    * [RecordService Tutorial](../wiki/RecordService)
