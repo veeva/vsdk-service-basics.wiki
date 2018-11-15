@@ -69,4 +69,4 @@ if (recordList.size() > 0) {
 ```
 The **BatchOperation.onErrors()** returns a list of **BatchOperationErrors**. The list can then be traversed to retrieve a single BatchOperationError and then extract an **ErrorResult** with BatchOperationError.getError(). 
 
-If the batchSaveRecords operation is successful, the new record will be saved and visible in vault. If it encounters an error, the transaction will fail and be rolled back (all records). The error will then be displayed in the vault UI and in the debug logs.
+If the batchSaveRecords operation is successful, the new record will be saved and visible in vault. If it encounters an error, the transaction will fail and be rolled back (all records) with a **RollBackException**. The error will then be displayed in the vault UI and in the debug logs.
