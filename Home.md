@@ -14,7 +14,7 @@ First, you need to configure your vault so the sample trigger runs smoothly. You
 
 #### Deploying the vSDK Service Basics VPK Package
 
-1.  Clone or download the sample Maven project [vSDK Object Sample project](https://github.com/veeva/vsdk-object-sample) from GitHub.
+1.  Clone or download the sample Maven project [vSDK Service Basics project](https://github.com/veeva/vsdk-service-basics) from GitHub.
 2.  Run through the [Getting Started](https://developer.veevavault.com/sdk/#Getting_Started) guide to setup your deployment environment.
 3.  Log in to your vault and navigate to **Admin > Deployment > Inbound Packages** and click **Import**: 
 4.  Locate and select the **\deploy-vpk\vsdk-service-basics-components\vsdk-service-basics-components.vpk** file in the project's directory on your computer.  
