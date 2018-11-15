@@ -4,13 +4,9 @@ The **vsdk-service-basics** project provides tutorials for various Vault Java SD
 
 The project will step through:
 
--   Query Service
--   Record Service 
+-   [QueryService](../wiki/QueryService)
+-   [RecordService](../wiki/RecordService)
 
-#### Trigger Examples
-
--   [Field Default](/triggers/Field-Default)
--   [Field Validation](/triggers/Field-Validation)
 
 ## Setup
 
