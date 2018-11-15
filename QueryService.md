@@ -1,5 +1,7 @@
 The Vault Java SDK **QueryService** allows developers to execute [VQL queries](https://developer.veevavault.com/vql/#introduction-to-vault-queries) from within custom vault extensions.
 
+For full details on the interfaces and methods used, please review the [Javadocs](https://repo.veevavault.com/).
+
 ## Trigger Logic
 
 The **[vSDKQueryService](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/triggers/vSDKQueryService.java)** trigger demonstrates this functionality by issuing a VQL query to determine if a record with the same name already exists in the affected vault. It then uses the queried data to modify fields on the new record before it is inserted - i.e., a **BEFORE_INSERT** operation.
