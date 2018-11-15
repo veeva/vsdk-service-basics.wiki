@@ -14,6 +14,7 @@ The **[vSDKQueryService](../blob/release/javasdk/src/main/java/com/veeva/vault/c
 * If a record doesn't exist: 
     * Insert the record with the **name__v** set as entered in the UI.
 
+#### Query Setup
 The below code initializes a QueryService object and then issues the following VQL query against the vault:
 
 > select id, name__v, (select id from vsdk_service_basics__cr where name__v like 'Copy of: 'name'%') from vsdk_service_basics__c where name__v like 'name'
@@ -32,30 +33,60 @@ String query = "select id, name__v, "
 QueryResponse queryResponse = queryService.query(query);
 ```
 
-The **QueryService.query(query)** function then returns a **QueryResponse** object that contains the complete result of the VQL query execution; there is a result returned for every row in the query.
+#### Query Parsing
+
+The **QueryService.query(query)** function returns a **QueryResponse** object that contains the complete result of the VQL query execution; there is a result returned for every row in the query.
 
 To traverse through the QueryResponse and retrieve each resultant row, a Java Stream or Java Iterator must be initialized.
 
 As the stream is traversed, each row is retrieved as a **QueryResult** that contains the field specified in the initial VQL query - ID, name__v, and the vsdk_service_basics__cr relationship.
 
+The **vsdk_service_basics__cr relationship** must then be retrieved as a separate **QueryResponse** with a **QueryResult.getSubqueryResponse(relationship)** call. This is because the relationship subquery contains a result for every related record in the query.
+
+##### Iterator Example
 ```java
 Iterator<QueryResult> iterator = queryResponse.streamResults().iterator();
-	            
-while (iterator.hasNext()) {
-	            	
+
 //Iterate over the QueryResponse to grab each individual queried record.
 //Once retrieved, you can access the subquery to find out how many "Copy of" records exist already.
 //The subquery total value is used to increment the "Copy of" records when a user tries to 
 //insert multiple records with the same name.
-	            	
+	            
+while (iterator.hasNext()) {	            	
     QueryResult qr = (QueryResult) iterator.next();
     QueryResponse subQueryResponse = qr.getSubqueryResponse("vsdk_service_basics__cr");
 	                
-//Change the name of the inserted record to "Copy of: '<name>' x".
-//Set the record as related to the queried record via the custom "related_to__c" object reference field.
+    //Change the name of the inserted record to "Copy of: '<name>' x".
+    //Set the record as related to the queried record via the custom "related_to__c" object reference field.
 
     String id = qr.getValue("id", ValueType.STRING);
     inputRecord.getNew().setValue("name__v", "Copy of: '" + name + "' " + (subQueryResponse.getResultCount() + 1));
     inputRecord.getNew().setValue("related_to__c", id);
 }
 ```
+
+##### Stream Example
+
+```java
+//Stream  over the QueryResponse to grab each individual queried record.
+//Once retrieved, you can access the subquery to find out how many "Copy of" records exist already.
+//The subquery total value is used to increment the "Copy of" records when a user tries to 
+//insert multiple records with the same name.
+
+queryResponse.streamResults().forEach(qr -> {
+    QueryResponse subQueryResponse = qr.getSubqueryResponse("vsdk_service_basics__cr");
+            
+    //Change the name of the inserted record to "Copy of: '<name>' x".
+    //Set the record as related to the queried record via the custom "related_to__c" object reference field.
+
+    String id = qr.getValue("id", ValueType.STRING);
+    inputRecord.getNew().setValue("name__v", "Copy of: '" + recordName + "' " + (subQueryResponse.getResultCount() + 1));
+    inputRecord.getNew().setValue("related_to__c", id);
+            
+});
+```
+#### Modifying the Record
+
+As the individual query results are parsed, the inserted record can be modified with respect to the queried field values. In a **BEFORE_INSERT** trigger, you can modify an in-flight record without having to update the record via the **RecordService**.
+
+In this example, we change the inserted record's name to "Copy of: '<name__v>' X" where "X" is dependent on the number of existing related records. This name change only occurs when the inserted record's name matches a record that already exists in vault.
