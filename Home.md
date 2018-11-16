@@ -42,5 +42,5 @@ To see the project in action, configure the  [debugger](https://developer.veevav
 5.  Enter your name in the  **Name**  field
 6.  Click  **Save**  and you should see a record get created with two "Related to: <name>" records.
 7.  Repeat steps 4-6 with the same **Name** value.
-8.  The triggers will create a "Copy of: '<name>'" record and relate it to the first record that you created.  
+8.  The triggers will create a `Copy of: '<name>'` record and relate it to the first record that you created.  
 9.  Stop Running the project.
