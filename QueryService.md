@@ -10,8 +10,8 @@ The **[vSDKQueryService](../blob/release/javasdk/src/main/java/com/veeva/vault/c
 
 * Issue a VQL query to find existing **vsdk_service_basics__c** records with the same name.
 * If a record with the same name is found: 
-    * Set the new record's **name__v** to "Copy of: '<name__v>' X".
-    * Increment 'X' if the record already has other related "Copy of: '<name__v>' X" records.
+    * Set the new record's **name__v** to `Copy of: '<name__v>' X`.
+    * Increment 'X' if the record already has other related `Copy of: '<name__v>' X` records.
     * Set the new record as related to the original queried record via the **related_to__c** object reference field.
 * If a record doesn't exist: 
     * Insert the record with the **name__v** set as entered in the UI.
@@ -19,9 +19,9 @@ The **[vSDKQueryService](../blob/release/javasdk/src/main/java/com/veeva/vault/c
 #### Query Setup
 The below code initializes a QueryService object and then issues the following VQL query against the vault:
 
-> select id, name__v, (select id from vsdk_service_basics__cr where name__v like 'Copy of: 'name'%') from vsdk_service_basics__c where name__v like 'name'
+> SELECT id, name__v, (SELECT id FROM vsdk_service_basics__cr WHERE name__v LIKE 'Copy of: 'name'%') FROM vsdk_service_basics__c WHERE name__v LIKE 'name'
 
-This query is looking for a **vsdk_service_basics__c** record that has a name__v matching "name". It is also performing a relationship subquery on the **vsdk_service_basics__cr** relationship (as defined by the related_to__c field) to find "Copy of: 'name'" records that are already related to this record.
+This query is looking for a **vsdk_service_basics__c** record that has a name__v matching `name`. It is also performing a relationship subquery on the **vsdk_service_basics__cr** relationship (as defined by the related_to__c field) to find `Copy of: 'name'` records that are already related to this record.
 
 Note: the **QueryService.escape(string)** escapes single quotes, backslashes, and other special characters for use within the query. This is necessary when a query contains these special characters that are within single quotes. It is considered best practice to use this function to ensure that your queries execute as expected.
 
