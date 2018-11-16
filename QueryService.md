@@ -12,7 +12,7 @@ The [vSDKQueryService](../blob/release/javasdk/src/main/java/com/veeva/vault/cus
 * If a record with the same name is found: 
     * Set the new record's `name__v` to `Copy of: '<name__v>' X`.
     * Increment 'X' if the record already has other related `Copy of: '<name__v>' X` records.
-    * Set the new record as related to the original queried record via the **related_to__c** object reference field.
+    * Set the new record as related to the original queried record via the `related_to__c` object reference field.
 * If a record doesn't exist: 
     * Insert the record with the `name__v` set as entered in the UI.
 
