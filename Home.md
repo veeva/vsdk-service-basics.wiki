@@ -2,12 +2,6 @@
 
 The **vsdk-service-basics** project provides tutorials for various Vault Java SDK services. The services are interfaces that interact with data via triggers and actions. 
 
-The project will step through:
-
--   [QueryService](../wiki/QueryService)
--   [RecordService](../wiki/RecordService)
-
-
 ## Setup
 
 First, you need to configure your vault so the sample trigger runs smoothly. You can do this by deploying a prepackaged set of components (.vpk).
