@@ -46,6 +46,8 @@ In this use case, we will create an *external* connection and Vault to Vault rec
 5.  Enter `https://reqres.in/api/unknown/2` in the **URL** field. 
 6.  Select **Save**.
 
+    ![image](/uploads/8f023270ed2f23dbb8cf1dcd17843ca9/image.png)
+
 #### Vault to Vault Connection
 
 ##### First, in the source vault
@@ -63,7 +65,7 @@ In this use case, we will create an *external* connection and Vault to Vault rec
 8. From the **Actions** menu of the new connection record, select **Download Connection File**
 
     *  This connection file is uploaded into the target vault to authorize a connection back to the source vault.
-
+    
     ![image](/uploads/df9294f1b4b38bace21c1ed52bee7624/image.png)
 
 
@@ -158,7 +160,7 @@ Source Vault:
 
 ## **Next Steps**
 
-### CrossLinks
+### HTTP Callout Sample Code
 
-- [Run the project](../wiki/CrossLink-Run-the-Project) provides details of how to run the project.
-- [Code logic](../wiki/CrossLink-Source-Documents) provides a detailed understanding of how the sample components work for cross-links.
+- [Run the project](../wiki/Httpcallout-Run-the-Project) provides details of how to run the project.
+- [Code logic](../wiki/Httpcallout-source-code) provides a detailed understanding of how the sample components work for cross-links.
