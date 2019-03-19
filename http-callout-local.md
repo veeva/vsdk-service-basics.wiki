@@ -4,17 +4,18 @@ For full details on the interfaces and methods used, please review the [Javadocs
 
 ## Code Logic
 
-This example only operates on source document messages that have a `state` of `crosslink`.
+This example only operates on `vSDK Http Doctype` document in the `draft` state.
 
-Once the [vSDKCrosslinkDocumentAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKCrosslinkDocumentAction.java) document action adds a `Message` to the outbound queue, Spark sends the `Message` to the target vault's inbound queue where it is processed by a `MessageProcessor` Vault Java SDK class. 
+Once the [vSDKLocalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKLocalHttpCalloutAction.java) document action prompts the user for new users and those roles are updated, an HTTP Callout is made to retrieve document actions and then initiate the document's workflow.
 
-The `MessageProcessor` then processes the messages and makes a local `HttpService` callout to create a crosslink document in the target vault.
-
-In this example, [vSDKMessageProcessor](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/processors/vSDKMessageProcessor.java) contains the `localCreateCrosslink` method to process the inbound queue messages.
+In this example, the user defined class [HttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/HttpCallouts.java) contains the HTTP Callout methods.
 
 ### Key Concepts
 
 * The [vSDKLocalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKLocalHttpCalloutAction.java) - takes user input from the `vSDK User Input Object` and sets new roles on a document. Once the roles have been modified, an HTTP Callout is made to initiate a workflow against the new owner.
+    * A User Action Prompt is utilized to allow the user to input new data.
+    * This new data is used to assign the new users to relevant roles on the document.
+    * Once assigned, the HTTP Callout functionality starts a document workflow.
 * The [HttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/HttpCallouts.java) contains the `localGetLifecycleActions` and `localStartDocWorkflow` methods to start a local HTTP Callout.
 
 
