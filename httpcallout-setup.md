@@ -92,7 +92,7 @@ The VPKs need to be deployed to your vault prior to debugging these use cases.
 2.  Run through the [Getting Started](https://developer.veevavault.com/sdk/#Getting_Started) guide to set up your deployment environment.
 
 
-#### **Source vault** - deploy the required components
+#### **Source and Target vaults** - deploy the required components
 
 1.  In the **source** vault, log in and navigate to **Admin > Deployment > Inbound Packages** and click **Import**.
 2.  Select the following file:  
@@ -113,7 +113,10 @@ The VPKs need to be deployed to your vault prior to debugging these use cases.
 
     > **RIM** Vault components:  `<PROJECT_DIRECTORY>\deploy-vpk\httpcallouts\components\RIM_vsdk-http-sample-components.vpk`
 
+6. In the **target** vault, repeat steps 1-5. This step in needed for the Vault to Vault example.
+
 Once the packages have been deployed, you will want to review the configuration and understand the normal behavior so you can observe the effects of the sample code.
+
 
 Below is a rundown of the included components.
 
