@@ -112,21 +112,9 @@ public static void localGetLifecycleActions(String versionId, String userId, Map
 						}
 					}
 				}
-				else {
-					logService.info("Failed to verify Lifecycle Actions for document - {} ", String.join("_", version_id));
-					if (response.getJsonObject().contains("responseMessage") == true) {
-						String responseMessage = response.getJsonObject().getValue("responseMessage", JsonValueType.STRING);
-						logService.error("ERROR: {}", responseMessage);
-						throw new RollbackException("OPERATION_NOT_ALLOWED", "HttpService Error on HTTP Workflow: " + responseMessage);
-					}
-					if (response.getJsonObject().contains("errors") ==  true) {
-						JsonArray errors = response.getJsonObject().getValue("errors", JsonValueType.ARRAY);
-						String type = errors.getValue(0, JsonValueType.OBJECT).getValue("type", JsonValueType.STRING);
-						String message = errors.getValue(0, JsonValueType.OBJECT).getValue("message", JsonValueType.STRING);
-						logService.error("ERROR {}: {}", type, message);
-						throw new RollbackException("OPERATION_NOT_ALLOWED", "HttpService Error on HTTP Workflow: " + message);
-					}
-				}
+				
+...
+
 			}
 		})
 		.onError(httpOperationError -> {
@@ -145,27 +133,27 @@ public static void localGetLifecycleActions(String versionId, String userId, Map
 If the `HttpCallouts.localGetLifecycleActions` determines that the current document state has an action called `Start HTTP Workflow`, then we can initiate the workflow with `HttpCallouts.localStartDocWorkflow`
 
 ```java
+public static void localGetLifecycleActions(String versionId, String userId, Map<String,String> params) {
+
 ...
 
-if (responseStatus.equals("SUCCESS")) {
-	logService.info("Verifying Lifecycle Actions for document - " + String.join("_", version_id));
+JsonArray lifecycleActions = response.getJsonObject().getValue("lifecycle_actions__v", JsonValueType.ARRAY);
+
+for (int count = 0; count < lifecycleActions.getSize(); count++) {
+	JsonObject action = lifecycleActions.getValue(count, JsonValueType.OBJECT);
+	String actionLabel = action.getValue("label__v", JsonValueType.STRING);
 	
-	JsonArray lifecycleActions = response.getJsonObject().getValue("lifecycle_actions__v", JsonValueType.ARRAY);
-	
-	for (int count = 0; count < lifecycleActions.getSize(); count++) {
-		JsonObject action = lifecycleActions.getValue(count, JsonValueType.OBJECT);
-		String actionLabel = action.getValue("label__v", JsonValueType.STRING);
+	//If the correct action label is located, initiate `localStartDocWorkflow` to start the document workflow.
+	if (actionLabel.contains("Start HTTP Workflow")) {
+		logService.info("Located the workflow action '{}'", actionLabel);
+		String actionName = action.getValue("name__v", JsonValueType.STRING);
 		
-		//If the correct action label is located, initiate `localStartDocWorkflow` to start the document workflow.
-		if (actionLabel.contains("Start HTTP Workflow")) {
-			logService.info("Located the workflow action '{}'", actionLabel);
-			String actionName = action.getValue("name__v", JsonValueType.STRING);
-			
-			HttpCallouts.localStartDocWorkflow(versionId, userId, params, actionName);
-		}
+		HttpCallouts.localStartDocWorkflow(versionId, userId, params, actionName);
 	}
+}
 	
 ...
+
 
 }
 ```
@@ -230,21 +218,9 @@ public static void localStartDocWorkflow(String versionId, String userId, Map<St
 					if (responseStatus.equals("SUCCESS")) {
 						logService.info("Starting HTTP  Workflow for document - " + String.join("_", version_id));
 					}
-					else {
-						logService.info("Failed to start HTTP Workflow for document - {} ", String.join("_", version_id));
-						if (response.getJsonObject().contains("responseMessage") == true) {
-							String responseMessage = response.getJsonObject().getValue("responseMessage", JsonValueType.STRING);
-							logService.error("ERROR: {}", responseMessage);
-		        	        throw new RollbackException("OPERATION_NOT_ALLOWED", "HttpService Error on HTTP Workflow: " + responseMessage);
-						}
-						if (response.getJsonObject().contains("errors") ==  true) {
-							JsonArray errors = response.getJsonObject().getValue("errors", JsonValueType.ARRAY);
-							String type = errors.getValue(0, JsonValueType.OBJECT).getValue("type", JsonValueType.STRING);
-							String message = errors.getValue(0, JsonValueType.OBJECT).getValue("message", JsonValueType.STRING);
-							logService.error("ERROR {}: {}", type, message);
-		        	        throw new RollbackException("OPERATION_NOT_ALLOWED", "HttpService Error on HTTP Workflow: " + message);
-						}
-					}
+
+...
+
 				}
             })
             .onError(httpOperationError -> {
