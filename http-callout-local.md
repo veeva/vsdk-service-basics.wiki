@@ -1,4 +1,4 @@
-This samples uses the Vault Java SDK `MessageProcessor` and `HttpService` interfaces to implement this functionality.
+This samples uses the Vault Java SDK `HttpService` and `JsonService` interfaces to implement this functionality.
 
 For full details on the interfaces and methods used, please review the [Javadocs](https://repo.veevavault.com/).
 
