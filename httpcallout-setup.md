@@ -15,13 +15,6 @@ The HTTP Callout section of the **vsdk-service-basics** project covers how to us
 
 **You will need two sandbox vaults to run through this project.**
 
-### Business Use Cases
-
-#### Document Crosslink
-
-A user needs to create CrossLink documents in a target vault when a document is created in a source vault. They want to be able to perform the crosslinking from the source target without having to log in to the target vault and creating the crosslink manually there.
-
-The business administrators want to have this ability available as a custom document user action.
 
 ## **Setup**
 
