@@ -17,7 +17,45 @@ In this example, [vSDKMessageProcessor](../blob/release/javasdk/src/main/java/co
 * The [vSDKLocalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKLocalHttpCalloutAction.java) - takes user input from the `vSDK User Input Object` and sets new roles on a document. Once the roles have been modified, an HTTP Callout is made to initiate a workflow against the new owner.
 * The [HttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/HttpCallouts.java) contains the `localGetLifecycleActions` and `localStartDocWorkflow` methods to start a local HTTP Callout.
 
+
+
 #### Change User Roles
+
+The [vSDKLocalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKLocalHttpCalloutAction.java) Document Action prompts the user for input of new users that should be assigned to various roles on the document.
+
+After `DocumentRoleService#batchUpdateDocumentRoles`runs successfully (the new roles have been assigned), then the local HTTP Callout `HttpCallouts.localGetLifecycleActions` is made to retrieve the document's lifecycle actions and then initiate a workflow. 
+
+```java
+@DocumentActionInfo(label="SDK: Local Http Callout", user_input_object="vsdk_user_input_object__c", user_input_object_type="")
+public class vSDKLocalHttpCalloutAction implements DocumentAction {
+	
+    public void execute(DocumentActionContext documentActionContext) {
+
+...
+        
+        if (documentRoleUpdates.size() > 0) {
+	        docRoleService.batchUpdateDocumentRoles(documentRoleUpdates)
+	        .rollbackOnErrors()
+	        .execute();
+	        
+	        logService.info("Document Role update successful.");
+	        
+	        //Delete temporary user input record
+	        recordService.batchDeleteRecords(VaultCollections.asList(inputRecord)).rollbackOnErrors().execute();
+	        
+	        //Loop through all documents and initiate the APR Document workflow for the new owner (manager) of the record.
+    		for (DocumentVersion docVersion : docVersionList) {
+            	String version_id = docVersion.getValue("id", ValueType.STRING) + "_" + 
+        				docVersion.getValue("major_version_number__v", ValueType.NUMBER).toString() + "_" + 
+        				docVersion.getValue("minor_version_number__v", ValueType.NUMBER).toString();
+            	
+            	HttpCallouts.localGetLifecycleActions(version_id, userToRoleMap.get(OWNER), params);
+    		}
+        }
+    }
+
+```
+
 
 #### Local HTTP Callout - Retrieve the Document Lifecycle Actions
 
@@ -150,12 +188,9 @@ for (int count = 0; count < lifecycleActions.getSize(); count++) {
 		
 		HttpCallouts.localStartDocWorkflow(versionId, userId, params, actionName);
 	}
-}
-	
+}	
 ...
 
-
-}
 ```
 
 The `HttpCallouts.localStartDocWorkflow` uses the `https://developer.veevavault.com/api/19.1/#initiate-user-action` API to start the workflow.
@@ -230,7 +265,6 @@ public static void localStartDocWorkflow(String versionId, String userId, Map<St
                 logService.info(httpOperationError.getHttpResponse().getResponseBody());
             })
             .execute();
-
 ...
 
 }
