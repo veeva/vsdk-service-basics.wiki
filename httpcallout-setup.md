@@ -35,38 +35,49 @@ The project contains separate vault packages (VPK) in the "deploy-vpk" directory
 
 The *Connection* object is used to create records that define connections between different vaults or between a vault and an external system.
 
-In this use case, we will create Vault to Vault records to link a *source* vault to a *target* vault.
+In this use case, we will create an *external* connection and Vault to Vault records to link a *source* vault to a *target* vault.
 
-#### First, in the source vault
+#### External Connection
+
+1.  Log in and navigate to **Admin** > **Connections** tab > **Connections** and click **Create**
+2.  Choose the **External** connection type. Select **Continue**.
+3.  Enter **External Http Callout** in the **Name** field. 
+4.  Enter **external_http_callout** in the **API Name** field. 
+5.  Enter `https://reqres.in/api/unknown/2` in the **URL** field. 
+6.  Select **Save**.
+
+#### Vault to Vault Connection
+
+##### First, in the source vault
 
 1.  Log in and navigate to **Admin** > **Connections** tab > **Connections** and click **Create**
 2.  Choose the **Vault to Vault** connection type. Select **Continue**.
-3.  Enter **vSDK V2V Connection** in the **Name** field. 
-4.  Enter **vsdk_v2v_connection** in the **API Name** field. 
+3.  Enter **vSDK V2V Http Connection** in the **Name** field. 
+4.  Enter **vsdk_v2v_http_connection** in the **API Name** field. 
 5.  Enter your target vault's ID in the **Remote Vault Id** field. 
 6.  Select your vault owner as the **Authorized Connection User**.
 7.  Select **Save**.
 
-    <img src="uploads/d037cc1d54ae20cb7c65220d65bd5ff1/image.png"  label="workflowstep1" width="75%"/>
+    ![image](/uploads/cccdd5727b8ae4a2d51e371461dcc928/image.png)
 
 8. From the **Actions** menu of the new connection record, select **Download Connection File**
 
     *  This connection file is uploaded into the target vault to authorize a connection back to the source vault.
 
-    ![image](uploads/1aa751d2c121e275ffc55eb3742a84d9/image.png)
+    ![image](/uploads/df9294f1b4b38bace21c1ed52bee7624/image.png)
 
 
-#### Next, in the target vault
+##### Next, in the target vault
 
 1.  Log in and navigate to **Admin** > **Connections** tab > **Connections** and click **Create**
 2.  Choose the **Vault to Vault** connection type. Select **Continue**.
-3.  Enter **vSDK V2V Connection** in the **Name** field. 
-4.  Enter **vsdk_v2v_connection** in the **API Name** field. 
+3.  Enter **vSDK V2V Http Connection** in the **Name** field. 
+4.  Enter **vsdk_v2v_http_connection** in the **API Name** field. 
 5.  Select your vault owner as the **Authorized Connection User**.
 6.  Select **Save**.
 7. From the **Actions** menu of the new connection record, select **Connect from File**
 
-    ![image](uploads/671e8c5a91f7da8f3e586c9edc10030d/image.png)
+    ![image](/uploads/b2b46bbf6df2c646efb2420a03be5e88/image.png)
 
 8. At the prompt, select **Choose** and locate the connection file you downloaded from your source vault.
 9. Select **Continue**.
