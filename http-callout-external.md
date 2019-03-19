@@ -54,7 +54,11 @@ Details on the open source endpoint can be found at https://reqres.in/.
 
 The `HttpRequest` object works similar to other Java based HTTP request libraries. We can set the method, path, header, and body.
 
-Here we are issuing a GET request against `https://reqres.in/api/unknown/2`. Optionally, we've also decided to send the current user's Session ID in the header. In integration scenarios, the session ID could then be used by the external system to make its own API call into vault.
+Here we are issuing a GET request against `https://reqres.in/api/unknown/2`. 
+
+Optionally, we've also decided to send the current user's Session ID `${Session.SessionId}` in the header. In integration scenarios, the session ID could then be used by the external system to make its own API call into vault.
+
+Information on available tokens for use can be found at https://developer.veevavault.com/sdk/#Integration_Tokens. It should be noted that when a token is used with the HTTP Callout functionality, that you must use `setResolveTokens(true)` on the request or else the token will not be resolved to the true value.
 
 
 ```java
