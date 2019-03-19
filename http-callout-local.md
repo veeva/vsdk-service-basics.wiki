@@ -172,7 +172,7 @@ if (responseStatus.equals("SUCCESS")) {
 
 The `HttpCallouts.localStartDocWorkflow` uses the `https://developer.veevavault.com/api/19.1/#initiate-user-action` API to start the workflow.
 
-As with the previous HTTP Callout, this uses the current document's ID, major version, and minor version to initiate the Vault API call against a `HttpService.newLocalHttpRequest()` connection. The code that uses the new owner from the role change as the workflows *Approver*.
+As with the previous HTTP Callout, this uses the current document's ID, major version, and minor version to initiate the Vault API call against a `HttpService.newLocalHttpRequest()` connection. The code then uses the new owner from the role change as the workflows *Approver* and appends any additional body parameters.
 
 ```java
 /**
