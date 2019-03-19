@@ -158,4 +158,4 @@ public static void externalHttpCallout(String docId) {
 }  
 ```
 
-Once the external response is successfully received,the document's `vsdk_http_external_id__c` is set to a value of "<id>_<name>_<pantone_value>" based on the values from the external system.
+Once the external response is successfully received, the document's `vsdk_http_external_id__c` is set to a value of "<id>_<name>_<pantone_value>" based on the values from the external system.
