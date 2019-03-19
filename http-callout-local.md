@@ -232,7 +232,7 @@ public static void localStartDocWorkflow(String versionId, String userId, Map<St
 
 ```
 
-As done previously, a Json Data response is received and then processed for the JsonData, JsonObject, and JsonArray classes.
+As with the previous method, a Json Data response is received and then processed for the `JsonData`, `JsonObject`, and `JsonArray` classes.
 
 ```java
 public static void localStartDocWorkflow(String versionId, String userId, Map<String,String> params, String action) {
