@@ -4,7 +4,7 @@ For full details on the interfaces and methods used, please review the [Javadocs
 
 ## Code Logic
 
-This example only operates on `vSDK Http Doctype` document in the `draft` state.
+This example only operates on the `vSDK Http Doctype` document in the `draft` state.
 
 The [vSDKLocalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKLocalHttpCalloutAction.java) document action and [vSDKHttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/vSDKHttpCallouts.java) user-defined class demonstrate how to use an HTTP Callout to make Vault API call within a single local vault.
 
