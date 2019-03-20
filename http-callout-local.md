@@ -16,7 +16,7 @@ The example prompts the user for a new owner, viewer, and editor and those roles
     * A User Action Prompt is utilized to allow the user to input new data.
     * This new data is used to assign the new users to relevant roles on the document.
     * Once assigned, the HTTP Callout functionality starts a document workflow.
-* The [HttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/HttpCallouts.java) contains the `localGetLifecycleActions` and `localStartDocWorkflow` methods to start a local HTTP Callout.
+* The [vSDKHttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/vSDKHttpCallouts.java) contains the `localGetLifecycleActions` and `localStartDocWorkflow` methods to start a local HTTP Callout.
 
 
 
@@ -24,7 +24,7 @@ The example prompts the user for a new owner, viewer, and editor and those roles
 
 The [vSDKLocalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKLocalHttpCalloutAction.java) Document Action prompts the user for input of new users that should be assigned to various roles on the document.
 
-After `DocumentRoleService#batchUpdateDocumentRoles`runs successfully (the new roles have been assigned), then the local HTTP Callout `HttpCallouts.localGetLifecycleActions` is made to retrieve the document's lifecycle actions and then initiate a workflow. 
+After `DocumentRoleService#batchUpdateDocumentRoles`runs successfully (the new roles have been assigned), then the local HTTP Callout `vSDKHttpCallouts.localGetLifecycleActions` is made to retrieve the document's lifecycle actions and then initiate a workflow. 
 
 ```java
 @DocumentActionInfo(label="SDK: Local Http Callout", user_input_object="vsdk_user_input_object__c", user_input_object_type="")
@@ -50,7 +50,7 @@ public class vSDKLocalHttpCalloutAction implements DocumentAction {
         				docVersion.getValue("major_version_number__v", ValueType.NUMBER).toString() + "_" + 
         				docVersion.getValue("minor_version_number__v", ValueType.NUMBER).toString();
             	
-            	HttpCallouts.localGetLifecycleActions(version_id, userToRoleMap.get(OWNER), params);
+            	vSDKHttpCallouts.localGetLifecycleActions(version_id, userToRoleMap.get(OWNER), params);
     		}
         }
     }
@@ -60,7 +60,7 @@ public class vSDKLocalHttpCalloutAction implements DocumentAction {
 
 #### Local HTTP Callout - Retrieve the Document Lifecycle Actions
 
-Now that user roles have been updated and a new owner exists, the `HttpCallouts.localGetLifecycleActions` directly initiates an `HttpService` callout against the local target vault. 
+Now that user roles have been updated and a new owner exists, the `vSDKHttpCallouts.localGetLifecycleActions` directly initiates an `HttpService` callout against the local target vault. 
 
 This is done with `httpService.newLocalHttpRequest()`. The method creates a connection using the user that runs the Vault API call.
 
@@ -147,7 +147,7 @@ public static void localGetLifecycleActions(String versionId, String userId, Map
 							logService.info("Located the workflow action '{}'", actionLabel);
 							String actionName = action.getValue("name__v", JsonValueType.STRING);
 							
-							HttpCallouts.localStartDocWorkflow(versionId, userId, params, actionName);
+							vSDKHttpCallouts.localStartDocWorkflow(versionId, userId, params, actionName);
 						}
 					}
 				}
@@ -169,7 +169,7 @@ public static void localGetLifecycleActions(String versionId, String userId, Map
 
 #### Local HTTP Callout - Initiate the Document Lifecycle Workflow
 
-If the `HttpCallouts.localGetLifecycleActions` determines that the current document state has an action called `Start HTTP Workflow`, then we can initiate the workflow with `HttpCallouts.localStartDocWorkflow`
+If the `vSDKHttpCallouts.localGetLifecycleActions` determines that the current document state has an action called `Start HTTP Workflow`, then we can initiate the workflow with `vSDKHttpCallouts.localStartDocWorkflow`
 
 ```java
 public static void localGetLifecycleActions(String versionId, String userId, Map<String,String> params) {
@@ -187,14 +187,14 @@ for (int count = 0; count < lifecycleActions.getSize(); count++) {
 		logService.info("Located the workflow action '{}'", actionLabel);
 		String actionName = action.getValue("name__v", JsonValueType.STRING);
 		
-		HttpCallouts.localStartDocWorkflow(versionId, userId, params, actionName);
+		vSDKHttpCallouts.localStartDocWorkflow(versionId, userId, params, actionName);
 	}
 }	
 ...
 
 ```
 
-The `HttpCallouts.localStartDocWorkflow` uses the `https://developer.veevavault.com/api/19.1/#initiate-user-action` API to start the workflow.
+The `vSDKHttpCallouts.localStartDocWorkflow` uses the `https://developer.veevavault.com/api/19.1/#initiate-user-action` API to start the workflow.
 
 As with the previous HTTP Callout, this uses the current document's ID, major version, and minor version to initiate the Vault API call against a `HttpService.newLocalHttpRequest()` connection. The code then uses the new owner from the role change as the workflows *Approver* and appends any additional body parameters.
 
