@@ -1,4 +1,4 @@
-This samples uses the Vault Java SDK `HttpService` and `JsonService` interfaces to implement this functionality.
+This samples uses the Vault Java SDK `HttpService` and `JsonService` interfaces to implement this functionality. These services are available for making HTTP Callouts from within the Vault Java SDK.
 
 For full details on the interfaces and methods used, please review the [Javadocs](https://repo.veevavault.com/).
 
@@ -6,9 +6,10 @@ For full details on the interfaces and methods used, please review the [Javadocs
 
 This example only operates on `vSDK Http Doctype` document in the `draft` state.
 
+The [vSDKExternalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKExternalHttpCalloutAction.java) document action and [vSDKHttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/vSDKHttpCallouts.java) user-defined class demonstrate how to use an HTTP Callout to retrieve information from an external system.
+
 Once the [vSDKExternalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKExternalHttpCalloutAction.java) document action is run, an HTTP Callout is made to retrieve data from an external system.
 
-In this example, the user defined class [HttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/HttpCallouts.java) contains the HTTP Callout methods.
 
 ### Key Concepts
 
