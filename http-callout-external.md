@@ -4,7 +4,7 @@ For full details on the interfaces and methods used, please review the [Javadocs
 
 ## Code Logic
 
-This example only operates on `vSDK Http Doctype` document in the `draft` state.
+This example only operates on the `vSDK Http Doctype` document in the `draft` state.
 
 The [vSDKExternalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKExternalHttpCalloutAction.java) document action and [vSDKHttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/vSDKHttpCallouts.java) user-defined class demonstrate how to use an HTTP Callout to retrieve information from an external system.
 
@@ -13,16 +13,16 @@ Once the [vSDKExternalHttpCalloutAction](../blob/release/javasdk/src/main/java/c
 
 ### Key Concepts
 
-* The [vSDKExternalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKExternalHttpCalloutAction.java) - runs the `HttpCallouts.externalHttpCallout` method.
+* The [vSDKExternalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKExternalHttpCalloutAction.java) - runs the `vSDKHttpCallouts.externalHttpCallout` method.
     * Retrieve data from a free open source public API endpoint (https://reqres.in/api/unknown/2)
     * Update the document's external ID `vsdk_http_external_id__c` with the `id`, `name`, and `pantone_value` from the external API response. 
-* The [HttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/HttpCallouts.java) contains the `externalHttpCallout` method to start a external HTTP Callout.
+* The [vSDKHttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/vSDKHttpCallouts.java) contains the `externalHttpCallout` method to start a external HTTP Callout.
 
 
 
 #### Initiate an External HTTP Callout
 
-The [vSDKExternalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKExternalHttpCalloutAction.java) Document Action immediately runs the `HttpCallouts.externalHttpCallout` method to call the external system's API endpoint.
+The [vSDKExternalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKExternalHttpCalloutAction.java) Document Action immediately runs the `vSDKHttpCallouts.externalHttpCallout` method to call the external system's API endpoint.
 
 
 ```java
@@ -35,7 +35,7 @@ public class vSDKExternalHttpCallout implements DocumentAction {
     	
     	String id = docVersion.getValue("id", ValueType.STRING);
     	
-    	HttpCallouts.externalHttpCallout(id);
+    	vSDKHttpCallouts.externalHttpCallout(id);
     }
 
 	public boolean isExecutable(DocumentActionContext documentActionContext) {
@@ -47,7 +47,7 @@ public class vSDKExternalHttpCallout implements DocumentAction {
 
 #### External HTTP Callout - Construct the Request
 
-With the document action started, the `HttpCallouts.externalHttpCallout` method directly initiates an `HttpService` callout against the external endpoint.
+With the document action started, the `vSDKHttpCallouts.externalHttpCallout` method directly initiates an `HttpService` callout against the external endpoint.
 
 This is done with `httpService.newHttpRequest("external_http_callout")`. The method creates a connection using the `external_http_callout` Connection record that was created during the *Setup*. The `URL` field from that Connection record is used as initial path of the request.
 
