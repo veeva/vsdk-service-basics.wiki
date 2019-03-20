@@ -1,4 +1,4 @@
-This samples uses the Vault Java SDK `HttpService` and `JsonService` interfaces to implement this functionality.
+This samples uses the Vault Java SDK `HttpService` and `JsonService` interfaces to implement this functionality. These services are available for making HTTP Callouts from within the Vault Java SDK.
 
 For full details on the interfaces and methods used, please review the [Javadocs](https://repo.veevavault.com/).
 
@@ -6,9 +6,9 @@ For full details on the interfaces and methods used, please review the [Javadocs
 
 This example only operates on `vSDK Http Doctype` document in the `draft` state.
 
-Once the [vSDKLocalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKLocalHttpCalloutAction.java) document action prompts the user for new users and those roles are updated, an HTTP Callout is made to retrieve document actions and then initiate the document's workflow.
+The [vSDKLocalHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKLocalHttpCalloutAction.java) document action and [vSDKHttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/vSDKHttpCallouts.java) user-defined class demonstrate how to use an HTTP Callout to make Vault API call within a single local vault.
 
-In this example, the user defined class [HttpCallouts](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/HttpCallouts.java) contains the HTTP Callout methods.
+The example prompts the user for a new owner, viewer, and editor and those roles are updated. Once updated, an HTTP Callout is made to retrieve document actions and then initiate the document's workflow.
 
 ### Key Concepts
 
