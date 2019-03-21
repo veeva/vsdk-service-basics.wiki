@@ -73,7 +73,7 @@ This is done with `httpService.newHttpRequest(connection)`. The method creates a
 
 ```java
 HttpService httpService = ServiceLocator.locate(HttpService.class);
-HttpRequest request = httpService.newHttpRequest("connection");
+HttpRequest request = httpService.newHttpRequest(connection);
 ```
 
 The HttpRequest object works similar to other Java based HTTP request libraries. We can set the method, path, header, and body.
@@ -97,7 +97,7 @@ public static void v2vHttpQuery(Map<String, String> parameters, String connectio
 	
 	//This is a vault to vault Http Request to the input connection
 	HttpService httpService = ServiceLocator.locate(HttpService.class);
-	HttpRequest request = httpService.newHttpRequest("connection");
+	HttpRequest request = httpService.newHttpRequest(connection);
 
 	//The configured connection provides the full DNS name. 
 	//For the path, you only need to append the API endpoint after the DNS.
