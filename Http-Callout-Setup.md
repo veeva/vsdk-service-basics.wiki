@@ -38,7 +38,7 @@ In this use case, we will create an *external* connection and Vault to Vault rec
 5.  Enter `https://reqres.in/api/unknown/2` in the **URL** field. 
 6.  Select **Save**.
 
-    ![image](/uploads/8f023270ed2f23dbb8cf1dcd17843ca9/image.png)
+    ![image](uploads/8f023270ed2f23dbb8cf1dcd17843ca9/image.png)
 
 #### Vault to Vault Connection
 
@@ -52,13 +52,13 @@ In this use case, we will create an *external* connection and Vault to Vault rec
 6.  Select your vault owner as the **Authorized Connection User**.
 7.  Select **Save**.
 
-    ![image](/uploads/cccdd5727b8ae4a2d51e371461dcc928/image.png)
+    ![image](uploads/cccdd5727b8ae4a2d51e371461dcc928/image.png)
 
 8. From the **Actions** menu of the new connection record, select **Download Connection File**
 
     *  This connection file is uploaded into the target vault to authorize a connection back to the source vault.
     
-    ![image](/uploads/df9294f1b4b38bace21c1ed52bee7624/image.png)
+    ![image](uploads/df9294f1b4b38bace21c1ed52bee7624/image.png)
 
 
 ##### Next, in the target vault
@@ -71,7 +71,7 @@ In this use case, we will create an *external* connection and Vault to Vault rec
 6.  Select **Save**.
 7. From the **Actions** menu of the new connection record, select **Connect from File**
 
-    ![image](/uploads/b2b46bbf6df2c646efb2420a03be5e88/image.png)
+    ![image](uploads/b2b46bbf6df2c646efb2420a03be5e88/image.png)
 
 8. At the prompt, select **Choose** and locate the connection file you downloaded from your source vault.
 9. Select **Continue**.
@@ -115,7 +115,7 @@ The VPKs need to be deployed to your vault prior to debugging these use cases.
 6. Navigate to the **Admin > Configuration > Document Lifecycles > vSDK HTTP Doctype Lifecycle > Workflow** tab.
 7. Select the **HTTP Workflow**, and click the **Make configuration active** link.
 
-    ![image](/uploads/714ca8adaa53dfc3bdb76cc67de2d582/image.png)
+    ![image](uploads/714ca8adaa53dfc3bdb76cc67de2d582/image.png)
 
 8. In the **target** vault, repeat steps 1-5. This step in needed for the Vault to Vault example.
 
