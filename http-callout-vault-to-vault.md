@@ -21,11 +21,11 @@ The example creates CrossLink is the Vault that is defined in the associated `Co
 
 #### Initiate an External HTTP Callout
 
-The [vSDKVaultToVaultHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKVaultToVaultHttpCalloutAction.java) Document Action gather necessary input information for the `Create Document` Vault API - document Id, document name, document type.
+The [vSDKVaultToVaultHttpCalloutAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKVaultToVaultHttpCalloutAction.java) Document Action gather necessary input information for the `Create Document` Vault API - document Id, document name, document type, source vault Id, and lifecyle.
 
-The code then queries for all the associated `Connection` records on the `vSDK Connection` field and attempts to create a CrossLink against them. The first step of this process is to call the  `vSDKHttpCallouts.v2vHttpQuery` method which verifies the source vault Id by querying the target `Connection` record.
+The code then queries for all the associated `Connection` records on the `vSDK Connection` field and attempts to create a CrossLink against them. The first step of this process is to call the  `vSDKHttpCallouts.v2vHttpQuery` method which retrieves the source vault Id by querying the target `Connection` record.
 
-Note: this step isn't strictly necessary. You can hardcode the source Vault ID (which is a necessary field for creating a CrossLink using the API). The verification of the source ID via the `Connection` record helps to generalize the code for use as an example.  
+Note: this step isn't strictly necessary. You can hard-code the source Vault ID (which is a necessary field for creating a CrossLink using the API). The verification of the source ID via the `Connection` record helps to generalize the code for use as an example.  
 
 ```java
 @DocumentActionInfo(label="SDK: Vault To Vault Http Callout")
@@ -69,11 +69,16 @@ With the document action started, the `vSDKHttpCallouts.v2vHttpQuery` method dir
 
 This is done with `httpService.newHttpRequest(connection)`. The method creates a connection using the `Connection` record defined on the document. In this case, it should be `vsdk_v2v_http_connection` which is the `Connection` created during the *Setup*.
 
-A request is then constructed that queries against the target `connection__sys` object:
+The HttpRequest object works similar to other Java based HTTP request libraries. We can set the method, path, header, and body.
+
+The body is a [VQL query](https://developer.veevavault.com/vql/#introduction-to-vault-queries) in the standard VQL API format. It queries against the target `connection__sys` object:
 
 `SELECT remote_vault_id__sys FROM connection__sys WHERE id CONTAINS ('remoteConnectionRecordId')`
 
-This VQL query will retrieve source vault's ID from the target vault.
+This VQL query will retrieve source vault's ID from the target vault. 
+
+For our path, we only have to append the API portion after the DNS - e.g., "/api/v19.1/query". The full DNS name is included by default when you create the request against the Connection record.
+
 
 ```java
 //Retrieve the source vault ID from the target's Connection record.
