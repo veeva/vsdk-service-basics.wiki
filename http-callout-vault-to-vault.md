@@ -75,7 +75,7 @@ The body is a [VQL query](https://developer.veevavault.com/vql/#introduction-to-
 
 `SELECT remote_vault_id__sys FROM connection__sys WHERE id CONTAINS ('remoteConnectionRecordId')`
 
-This VQL query will retrieve source vault's ID from the target vault. 
+This VQL query will retrieve the source vault's ID from the target vault. 
 
 For our path, we only have to append the API portion after the DNS - e.g., "/api/v19.1/query". The full DNS name is included by default when you create the request against the Connection record.
 
@@ -104,7 +104,7 @@ public static void v2vHttpQuery(Map<String, String> parameters, String connectio
 }
 ``` 
 
-Once the target vault's API returns a response, the JSON is parsed, verified, and then the source vault ID is sent to the `vSDKHttpCallouts.v2vCreateCrossLink` method.
+Once the request is build, we can send the request and process the Vault APIs response - the JSON is parsed, verified, and then the source vault ID is sent to the `vSDKHttpCallouts.v2vCreateCrossLink` method.
 
 ```java
 public static void v2vHttpQuery(Map<String, String> parameters, String connection, String remoteConnectionId) {
@@ -151,12 +151,11 @@ public static void v2vHttpQuery(Map<String, String> parameters, String connectio
 
 #### Vault to Vault HTTP Callout - Creating the target Crosslink Document
 
-
-Now that we've retrieved the source Vault ID, the `vSDKHttpCallouts.v2vCreateCrosslink` can directly start an `HttpService` callout against the target vault to create the CrossLink document. 
+With the source Vault ID in hand, the `vSDKHttpCallouts.v2vCreateCrosslink` can directly start an `HttpService` callout against the target vault to create the CrossLink document. 
 
 This is done with `httpService.newHttpRequest(connection)`. The method creates a connection using the `Connection` record defined on the document. In this case, it should be `vsdk_v2v_http_connection` which is the `Connection` created during the *Setup*.
 
-Here we grab `parameters` Map items for the `id`, `name__v`, `type`, `lifecycle`, and `vaultId` and use them to set parameters for the Vault API call.
+Here we grab the provided `parameters` Map items for the `id`, `name__v`, `type`, `lifecycle`, and `vaultId` and use them to set parameters for the Vault API call.
 
 **Note:** if your Base Document type has any additional required fields, they will have to be manually configured in the code and then redeployed for the functionality to work. This code serves as an example.
 
