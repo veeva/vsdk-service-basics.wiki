@@ -108,7 +108,9 @@ public static void v2vHttpQuery(Map<String, String> parameters, String connectio
 
 Once the request is build, we can send the request and process the Vault APIs response. We want to receive JSON data back so you send the request with the `HttpResponseBodyValueType.JSONDATA` parameter value.
 
-```javahttpService.send(request, HttpResponseBodyValueType.JSONDATA)```
+```java
+httpService.send(request, HttpResponseBodyValueType.JSONDATA)
+```
 
 The JSON response is then parsed, verified, and then the source vault ID is sent to the `vSDKHttpCallouts.v2vCreateCrossLink` method.
 
