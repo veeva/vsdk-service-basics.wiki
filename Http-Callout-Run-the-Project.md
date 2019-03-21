@@ -22,7 +22,7 @@ There are three parts to this project:
     -   Upload the  **vSDK Http Doctype Demo File.txt** file in the  **deploy-vpk/httpcallouts**  directory.
     -   Under the **Choose document type** field, select the **vSDK Http Doctype** type.   
         
-    ![image](/uploads/da1acc8546bbd7ed28d908258922c141/image.png)
+    ![image](../uploads/da1acc8546bbd7ed28d908258922c141/image.png)
 
 2. Click **Next**.
 3. In the **vSDK Connection** field, select the **vSDK V2V HTTP Connection** created in the *Setup*.
@@ -33,12 +33,12 @@ There are three parts to this project:
 2. Click the **Actions** menu and the select **SDK: Local Http Callout** user action.
 3. In the **vSDK User Input Object** prompt, populate the **Owner**, **Viewer**, and **Editor** with your current user.
 
-    ![image](/uploads/7800a4e3106e7d41d41e6036817d3e7f/image.png)
+    ![image](../uploads/7800a4e3106e7d41d41e6036817d3e7f/image.png)
 
 4. Click **Continue**.
 5. After the SDK action has processed, refresh the document web page and the HTTP Workflow will be started.
 
-    ![image](/uploads/0835f6e0bc3439bffb2f602860da5878/image.png)
+    ![image](../uploads/0835f6e0bc3439bffb2f602860da5878/image.png)
 
 
 ### External HTTP Callout
@@ -48,7 +48,7 @@ There are three parts to this project:
 3. After the action has completed, refresh the webpage.
 4. Verify that the **vSDK HTTP External Id** field is now populated.
 
-    ![image](/uploads/9f22073a46ac092f4a016b2ecc10ef0a/image.png)
+    ![image](../uploads/9f22073a46ac092f4a016b2ecc10ef0a/image.png)
 
 
 ### Vault to Vault HTTP Callout
@@ -59,7 +59,7 @@ There are three parts to this project:
 3. After the action has completed, refresh the webpage.
 4. Verify that the **Related CrossLinks** section is now populated.
 
-    ![image](/uploads/e020eedc7582d9932ae952c9e0571bbd/image.png)
+    ![image](../uploads/e020eedc7582d9932ae952c9e0571bbd/image.png)
 
 #### Target Vault:
 1.  In the **target** vault, navigate to the **Library** tab and locate the new **vSDK Http Doctype demo File**.
