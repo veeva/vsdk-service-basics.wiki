@@ -64,6 +64,12 @@ Now that user roles have been updated and a new owner exists, the `vSDKHttpCallo
 
 This is done with `httpService.newLocalHttpRequest()`. The method creates a connection using the user that runs the Vault API call.
 
+```java
+HttpRequest request = httpService.newLocalHttpRequest()
+```
+
+Alternatively, you can create a local `Connection` record that will always use the specificed *Authorized Connection User* to make the local callout.
+
 The method makes a Vault API call against `https://developer.veevavault.com/api/19.1/#retrieve-user-actions` to determine the name of the required Document Lifecycle Action.
 
 The `HttpRequest` object works similar to other Java based HTTP request libraries. We can set the method, path, header, and body.
