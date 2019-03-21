@@ -114,7 +114,12 @@ The VPKs need to be deployed to your vault prior to debugging these use cases.
 
     > **RIM** Vault components:  `<PROJECT_DIRECTORY>\deploy-vpk\httpcallouts\components\RIM_vsdk-http-sample-components.vpk`
 
-6. In the **target** vault, repeat steps 1-5. This step in needed for the Vault to Vault example.
+6. Navigate to the **Admin > Configuration > Document Lifecycles > vSDK HTTP Doctype Lifecycle > Workflow** tab.
+7. Select the **HTTP Workflow**, and click the **Make configuration active** link.
+
+    ![image](/uploads/714ca8adaa53dfc3bdb76cc67de2d582/image.png)
+
+8. In the **target** vault, repeat steps 1-5. This step in needed for the Vault to Vault example.
 
 Once the packages have been deployed, you will want to review the configuration and understand the normal behavior so you can observe the effects of the sample code.
 
