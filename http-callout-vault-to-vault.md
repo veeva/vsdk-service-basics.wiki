@@ -71,6 +71,11 @@ With the document action started, the `vSDKHttpCallouts.v2vHttpQuery` method dir
 
 This is done with `httpService.newHttpRequest(connection)`. The method creates a connection using the `Connection` record defined on the document. In this case, it should be `vsdk_v2v_http_connection` which is the `Connection` created during the *Setup*.
 
+```java
+HttpService httpService = ServiceLocator.locate(HttpService.class);
+HttpRequest request = httpService.newHttpRequest("connection");
+```
+
 The HttpRequest object works similar to other Java based HTTP request libraries. We can set the method, path, header, and body.
 
 The body is a [VQL query](https://developer.veevavault.com/vql/#introduction-to-vault-queries) in the standard VQL API format. It queries against the target `connection__sys` object:
