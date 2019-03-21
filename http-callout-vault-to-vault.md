@@ -163,7 +163,7 @@ With the source Vault ID in hand, the `vSDKHttpCallouts.v2vCreateCrosslink` can 
 
 This is done with `httpService.newHttpRequest(connection)`. The method creates a connection using the `Connection` record defined on the document. In this case, it should be `vsdk_v2v_http_connection` which is the `Connection` created during the *Setup*.
 
-Here we grab the provided `parameters` Map items for the `id`, `name__v`, `type`, `lifecycle`, and `vaultId` and use them to set parameters for the Vault API call.
+Here we grab the provided `parameters` Map items for the `docId`, `docName`, `type`, `lifecycle`, and `vaultId` and use them to set parameters for the Vault API call.
 
 **Note:** if your Base Document type has any additional required fields, they will have to be manually configured in the code and then redeployed for the functionality to work. This code serves as an example.
 
