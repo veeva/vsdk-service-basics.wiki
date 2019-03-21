@@ -57,6 +57,12 @@ The `HttpRequest` object works similar to other Java based HTTP request librarie
 
 Here we are issuing a GET request against `https://reqres.in/api/unknown/2`. 
 
+Our `Connection` URL already has ``https://reqres.in` configured, so we only have to use `appendPath` to append `/api/unknown/2` to complete the API endpoint.
+
+```java
+request.appendPath("/api/unknown/2");
+```
+
 Optionally, we've also decided to send the current user's Session ID `${Session.SessionId}` in the header. In integration scenarios, the session ID could then be used by the external system to make its own API call into vault.
 
 Information on available tokens for use can be found at https://developer.veevavault.com/sdk/#Integration_Tokens. It should be noted that when a token is used with the HTTP Callout functionality, that you must use `setResolveTokens(true)` on the request or else the token will not be resolved to the true value.
@@ -159,4 +165,4 @@ public static void externalHttpCallout(String docId) {
 }  
 ```
 
-Once the external response is successfully received, the document's `vsdk_http_external_id__c` is set to a value of "<id>_<name>_<pantone_value>" based on the values from the external system.
+Once the external response is successfully received, the document's `vsdk_http_external_id__c` is set to a value of "{id}_{name}_{pantone_value}" based on the values from the external system.
