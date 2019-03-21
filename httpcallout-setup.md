@@ -97,7 +97,7 @@ The VPKs need to be deployed to your vault prior to debugging these use cases.
 1.  In the **source** vault, log in and navigate to **Admin > Deployment > Inbound Packages** and click **Import**.
 2.  Select the following file:  
 
-    > Document action code:  `<PROJECT_DIRECTORY>\deploy-vpk\httpcallouts\code\vsdk-http-sample-code.vpk`.
+    > Document action code and object component:  `<PROJECT_DIRECTORY>\deploy-vpk\httpcallouts\code\vsdk-http-sample-code.vpk`.
 
 3.  From the **Actions** menu, select **Review & Deploy**. Vault displays a list of all code components in the package.  
 4.  Review the prompts to deploy the package. You will receive an email when the deployment is complete.
