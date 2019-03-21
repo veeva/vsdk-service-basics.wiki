@@ -70,7 +70,7 @@ The `HttpRequest` object works similar to other Java based HTTP request librarie
 
 Here we use the current document's ID, major version, and minor version to initiate the Vault API call.
 
-For our path, we only have to append the API portion after the DNS - e.g., '/api/v19.1/objects/documents/<docId>/versions/<major_version>/<minor_version>/lifecycle_actions'. The full DNS name is included by default when you create the request against the _Connection_ record.
+For our path, we only have to append the API portion after the DNS - e.g., '/api/v19.1/objects/documents/{docId}/versions/{major_version}/{minor_version}/lifecycle_actions'. The full DNS name is included by default when you create the request against the _Connection_ record.
 
 
 ```java
@@ -102,7 +102,7 @@ public static void localGetLifecycleActions(String versionId, String userId, Map
 }
 ```
 
-The `HttpRequest` is now setup and ready to be sent to the source vault. With the `/api/v19.1/objects/documents/<docId>/versions/<major_version>/<minor_version>/lifecycle_actions` endpoint, we want to receive JSON data back so you send the request with the `HttpResponseBodyValueType.JSONDATA` parameter value.
+The `HttpRequest` is now setup and ready to be sent to the source vault. With the `/api/v19.1/objects/documents/{docId}/versions/{major_version}/{minor_version}/lifecycle_actions` endpoint, we want to receive JSON data back so you send the request with the `HttpResponseBodyValueType.JSONDATA` parameter value.
 
 When the `HttpRequest` response from the local vault is received, it can be parsed through using the `JsonService` class.
 
