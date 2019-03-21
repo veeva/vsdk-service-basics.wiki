@@ -12,6 +12,7 @@ The HTTP Callout section of the **vsdk-service-basics** project covers how to us
     * Example code for initiating an HTTP Callout to an external API endpoint.
     * Example code for initiating a Vault to Vault HTTP Callout to create a CrossLink document in a target vault.
 
+For documentation on HTTP Callouts, please see [HTTP Callout](https://developer.veevavault.com/sdk/#HTTP_Callout).
 
 **You will need two sandbox vaults to run through this project.**
 
