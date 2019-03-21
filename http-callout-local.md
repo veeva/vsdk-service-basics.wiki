@@ -70,7 +70,7 @@ The `HttpRequest` object works similar to other Java based HTTP request librarie
 
 Here we use the current document's ID, major version, and minor version to initiate the Vault API call.
 
-For our path, we only have to append the API portion after the DNS - e.g., '/api/v19.1/objects/documents/{docId}/versions/{major_version}/{minor_version}/lifecycle_actions'. The full DNS name is included by default when you create the request against the _Connection_ record.
+For our path, we only have to append the API portion after the DNS - e.g., `/api/v19.1/objects/documents/{docId}/versions/{major_version}/{minor_version}/lifecycle_actions`. The full DNS name is included by default when you create the request against the _Connection_ record.
 
 
 ```java
