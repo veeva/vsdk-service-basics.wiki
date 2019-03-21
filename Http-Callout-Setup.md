@@ -1,5 +1,3 @@
-
-
 ## **Introduction**
 
 The HTTP Callout section of the **vsdk-service-basics** project covers how to use HTTP Callouts for local, Vault-to-Vault, and external use. The project will step through:
