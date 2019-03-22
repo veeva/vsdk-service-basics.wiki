@@ -1,4 +1,4 @@
-This samples uses the Vault Java SDK `HttpService` and `JsonService` interfaces to implement this functionality. These services are available for making HTTP Callouts from within the Vault Java SDK.
+This sample uses the Vault Java SDK `HttpService` and `JsonService` interfaces to implement this functionality. These services are available for making HTTP Callouts from within the Vault Java SDK.
 
 For full details on the interfaces and methods used, please review the [Javadocs](https://repo.veevavault.com/).
 
