@@ -1,4 +1,4 @@
-This samples uses the Vault Java SDK `HttpService` and `JsonService` interfaces to implement this functionality. These services are available for making HTTP Callouts from within the Vault Java SDK.
+This sample uses the Vault Java SDK `HttpService` and `JsonService` interfaces to implement this functionality. These services are available for making HTTP Callouts from within the Vault Java SDK.
 
 For an example of how to do a CrossLink using async Spark Messaging instead, please see the [vSDK Spark V2V Sample](https://github.com/veeva/vsdk-spark-v2v-sample/wiki).
 
