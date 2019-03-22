@@ -163,4 +163,6 @@ Source Vault:
 ### HTTP Callout Sample Code
 
 - [Run the project](../wiki/Httpcallout-Run-the-Project) provides details of how to run the project.
-- [Code logic](../wiki/Httpcallout-source-code) provides a detailed understanding of how the sample components work for cross-links.
+- [Local HTTP Callout Code logic](../wiki/Http-Callout-Local-Example) provides a detailed understanding of local HTTP Callouts.
+- [External HTTP Callout Code logic](../wiki/Http-Callout-External-Example) provides a detailed understanding of external HTTP Callouts.
+- [Vault-to-Vault HTTP Callout Code logic](../wiki/Http-Callout-Vault-to-Vault-Example) provides a detailed understanding of Vault-to-Vault HTTP Callouts.
